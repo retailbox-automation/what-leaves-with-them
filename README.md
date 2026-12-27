@@ -222,7 +222,7 @@ curl -s -X POST localhost:8080/v1/quillfield/ask \
   -H 'content-type: application/json' -d '{"question": "Who owns fernhill-sso now?"}'
 ```
 
-Endpoints: `GET /health`, `GET /v1/{tenant}/tools`, `POST /v1/{tenant}/tools/{name}`, `POST /v1/{tenant}/ask`, `GET /v1/{tenant}/graph`, `GET /v1/{tenant}/receipts`, `POST /v1/{tenant}/episodes`, `GET /v1/{tenant}/episodes/{id}` ([honest_memory/api.py](honest_memory/api.py)). Locally, writes are open unless `HM_WRITE_TOKEN` is set; the public demo locks them ([docs/DEPLOY.md](docs/DEPLOY.md)).
+Endpoints: `GET /health`, `GET /v1/{tenant}/tools`, `POST /v1/{tenant}/tools/{name}`, `POST /v1/{tenant}/ask`, `GET /v1/{tenant}/graph`, `GET /v1/{tenant}/receipts`, `POST /v1/{tenant}/episodes`, `GET /v1/{tenant}/episodes/{id}` ([honest_memory/api.py](honest_memory/api.py)). Reads are open. Writes need `HM_WRITE_TOKEN` in the server's environment and `Authorization: Bearer <token>` in the request; if the token is not set, every write returns 401 ([docs/DEPLOY.md](docs/DEPLOY.md)).
 
 **MCP server.** Any MCP client (a code editor or an agent) can use the same 21 tools over stdio. Example client configuration; more in [docs/MCP.md](docs/MCP.md):
 
